@@ -1,8 +1,6 @@
 Welcome to the biothings.api wiki!
 
+In addition to what's included in the Wiki page:
+
 Biothings.api documentation:  
 http://docs.biothings.io/
-
-Python Code Style Guideline:  
-https://github.com/biothings/biothings.api/wiki/Python-Code-Style
-
