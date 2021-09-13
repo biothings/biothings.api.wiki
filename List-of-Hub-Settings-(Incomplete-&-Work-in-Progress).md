@@ -7,7 +7,7 @@ List of URLs where BioThings Release information JSON documents can be downloade
 
 If an element is a `dict`, then it must have a `"name"` field indicating its name.
 
-If an element is a `str` then the `"name"` is extracted from the URL, using the name of the directory where the JSON document resides, e.g. the URL `"https://biothings-releases.s3.amazonaws.com/mytaxon-mytaxonomy/versions.json"` will be assigned a name of `"mytaxon-mytaxonomy"`.
+If an element is a `str` then the `"name"` is extracted from the URL, using the name of the "directory" where the JSON document resides, e.g. the URL `"https://biothings-releases.s3.amazonaws.com/mytaxon-mytaxonomy/versions.json"` will be assigned a name of `"mytaxon-mytaxonomy"`.
 
 ## `STANDALONE_CONFIG`
 
@@ -17,4 +17,48 @@ Controls the "Releases" tab in the BioThings Studio Web App.
 
 The `"_default"` key must be present.
 
-Keys reflect the `"name"` field of elements in [`VERSION_URLS`](#version_urls), which specifies the settings for Elasticsearch used to install a data release specified in the previous section with a matching name.
+Keys reflect the `"name"` field of elements in [`VERSION_URLS`](#version_urls), which specifies the settings for Elasticsearch used to install a data release specified in the previous section with a matching name. If the key does not exist, information from `"_default"` will be used to create the helper classes.
+
+For each of the dictionaries, the following keys are used:
+
+### `"es_host"`
+
+Type: `str`
+
+Defines the initial/seed host used to establish the connection to the  Elasticsearch cluster.
+
+### `"index"`
+
+Type: `str`
+
+Defines the index/alias that the snapshots will be restored to (destination of installation).
+
+### `"aws_auth"`
+
+Type: `Dict[str, str]`
+
+Not yet implemented.
+
+Optional, defines credentials used to sign request to AWS. The three following keys are required `"access_id"`, `"secret_key"`, `"region"`. The `"service"` is assumed to be `"es"`. Note that the role/user associated with the ID must be able to create repositories on the target cluster, and also capable of passing roles.
+
+If this is not present in individual items, the one from `"_default"` will be used; to unset the default, set this to `None`.
+
+### `"repo_settings"`
+
+Type: `dict`
+
+Not yet implemented.
+
+Optional, defines additional repository settings to add when creating the snapshot repository. It will be used to update the settings field when creating a repository (see the release JSON format and [related Elasticsearch documentation](https://www.elastic.co/guide/en/elasticsearch/reference/current/put-snapshot-repo-api.html)).
+
+If this is not present in individual items, the one from `"_default"` will be used; to unset the default, set this to `None`.
+
+### `"index_settings"`
+
+Type: `dict`
+
+Not yet implemented.
+
+Optional, defines index settings to change when restoring a snapshot. See [related Elasticsearch documentation](https://www.elastic.co/guide/en/elasticsearch/reference/7.x/snapshots-restore-snapshot.html#change-index-settings-during-restore)
+
+The default will **not** be consulted if this is not present in individual items.
