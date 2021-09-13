@@ -53,6 +53,26 @@ Optional, defines additional repository settings to add when creating the snapsh
 
 If this is not present in individual items, the one from `"_default"` will be used; to unset the default, set this to `None`.
 
+Example:
+Having this
+```python3
+{
+    'repo_settings': {'role_arn': 'arn:aws:iam::1234567890:role/ExampleRole'}
+}
+```
+will result in 
+```json
+{
+  "type": "s3",
+  "settings": {
+    ...,
+    "role_arn": "arn:aws:iam::1234567890:role/ExampleRole"
+  }
+}
+```
+when creating the repository. Setting/overwriting the settings defined in the release JSON.
+
+
 ### `"index_settings"`
 
 Type: `dict`
