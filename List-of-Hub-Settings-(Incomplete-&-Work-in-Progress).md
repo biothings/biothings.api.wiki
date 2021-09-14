@@ -37,8 +37,6 @@ Defines the index/alias that the snapshots will be restored to (destination of i
 
 Type: `Dict[str, str]`
 
-Not yet implemented.
-
 Optional, defines credentials used to sign request to AWS. The three following keys are required `"access_id"`, `"secret_key"`, `"region"`. The `"service"` is assumed to be `"es"`. Note that the role/user associated with the ID must be able to create repositories on the target cluster, and also capable of passing roles.
 
 If this is not present in individual items, the one from `"_default"` will be used; to unset the default, set this to `None`.
@@ -46,8 +44,6 @@ If this is not present in individual items, the one from `"_default"` will be us
 ### `"repo_settings"`
 
 Type: `dict`
-
-Not yet implemented.
 
 Optional, defines additional repository settings to add when creating the snapshot repository. It will be used to update the settings field when creating a repository (see the release JSON format and [related Elasticsearch documentation](https://www.elastic.co/guide/en/elasticsearch/reference/current/put-snapshot-repo-api.html)).
 
