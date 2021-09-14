@@ -1,7 +1,7 @@
 This document is for documenting current available settings (in `config.py` and `config_hub.py` in various projects). It is **incomplete**. Anyone is welcome to add more information.
 
 ## `VERSION_URLS`
-Type: `List[Union[str, Dict]]`
+Type: `List[Union[str, Dict[str, str]]]`
 
 List of URLs where BioThings Release information JSON documents can be downloaded.
 
