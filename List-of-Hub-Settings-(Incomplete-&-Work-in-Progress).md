@@ -5,7 +5,7 @@ Type: `List[Union[str, Dict]]`
 
 List of URLs where BioThings Release information JSON documents can be downloaded.
 
-If an element is a `dict`, then it must have a `"name"` field indicating its name.
+If an element is a `dict`, then it must have a `"name"` field indicating its name, and a `"url"` that points to the JSON document.
 
 If an element is a `str` then the `"name"` is extracted from the URL, using the name of the "directory" where the JSON document resides, e.g. the URL `"https://biothings-releases.s3.amazonaws.com/mytaxon-mytaxonomy/versions.json"` will be assigned a name of `"mytaxon-mytaxonomy"`.
 
