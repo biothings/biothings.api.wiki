@@ -35,15 +35,20 @@ Defines the index/alias that the snapshots will be restored to (destination of i
 
 ### `"auth"`
 
-Replaces `"aws_auth"` to support more authentication methods.
+Type: `Dict[str, Any]`
 
-### `"aws_auth"`
-
-Type: `Dict[str, str]`
-
-Optional, defines credentials used to sign request to AWS. The three following keys are required `"access_id"`, `"secret_key"`, `"region"`. The `"service"` is assumed to be `"es"`. Note that the role/user associated with the ID must be able to create repositories on the target cluster, and also capable of passing roles.
+Optional, defines credentials used to authenticate to Elasticsearch cluster. If set, two keys, `"type"` and `"properties"` need to be present. The value which `"type"` points to must be of type `str`. Currently the following authentication types are supported.
 
 If this is not present in individual items, the one from `"_default"` will be used; to unset the default, set this to `None`.
+
+#### `"aws"`
+
+Signs requests to AWS managed search (OpenSearch). The three following keys are required `"access_id"`, `"secret_key"`, `"region"` in the `"properties"` field, which has a value type of `dict`. The `"service"` is assumed to be `"es"`. Note that the role/user associated with the ID must be able to create repositories on the target cluster, and also capable of passing roles.
+
+#### `"http"`
+
+Uses HTTP Basic Authentication (see RFC 7235 and RFC 7617, and [Elasticsearch Docs](https://www.elastic.co/guide/en/elasticsearch/reference/7.x/http-clients.html)). The `"properties"` field contains a dictionary with keys `"username"`, which refers to the user-id, and `"password"`.
+
 
 ### `"repo_settings"`
 
