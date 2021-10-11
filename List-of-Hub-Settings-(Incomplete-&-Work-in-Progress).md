@@ -33,6 +33,10 @@ Type: `str`
 
 Defines the index/alias that the snapshots will be restored to (destination of installation).
 
+### "auth"
+
+Replaces `"aws_auth"` to support more authentication methods.
+
 ### `"aws_auth"`
 
 Type: `Dict[str, str]`
